@@ -1,0 +1,8 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workflow ও analytics</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui;max-width:760px;margin:auto;padding:16px}button,input{font:inherit;padding:6px}</style>
+<p><a href="/dashboard">ড্যাশবোর্ড</a></p>
+{% if stats is not none %}<h2>Analytics</h2>{% for cid,platform,result in stats %}<p>#{{cid}} {{platform}}: {{result}}</p>{% else %}<p>এখনো কোনো পোস্ট নেই।</p>{% endfor %}
+{% else %}<h2>Workflow বানান</h2><p>Script writer সবসময় চলে। বাকি agent বেছে নিন।</p>
+<form method="post" action="/flows"><input type="hidden" name="token" value="{{csrf}}"><input name="name" placeholder="Workflow-এর নাম" required maxlength="50">
+{% for k,label in [("research","Research"),("social","Social caption"),("review","তথ্য যাচাই তালিকা")] %}<p><label><input type="checkbox" name="steps" value="{{k}}"> {{label}}</label></p>{% endfor %}<button>সংরক্ষণ</button></form>
+{% for f in flows %}<form method="post" action="/flows"><p>{{f.name}}: writer {{f.steps}}</p><input type="hidden" name="token" value="{{csrf}}"><input type="hidden" name="name" value="{{f.name}}"><input type="hidden" name="delete" value="true"><button>মুছুন</button></form>{% endfor %}{% endif %}

@@ -1,5 +1,14 @@
 fastapi
 uvicorn[standard]
-python-dotenv
+sqlalchemy>=2
+psycopg[binary]
 httpx
-pydantic
+jinja2
+python-multipart
+itsdangerous
+pillow
+imageio-ffmpeg
+tzdata
+cryptography
+boto3
+alembic

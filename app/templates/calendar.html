@@ -1,0 +1,4 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ক্যালেন্ডার</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui;max-width:760px;margin:auto;padding:16px}button{font:inherit}</style>
+<p><a href="/dashboard">ড্যাশবোর্ড</a></p><h1>পোস্টের ক্যালেন্ডার</h1>
+{% for day,jobs in days.items() %}<h2>{{day}}</h2>{% for time,kind,c in jobs %}<form method="post" action="/content/{{c.id}}/unschedule"><p>{{time}} ({{kind}}) #{{c.id}} {{c.command[:60]}}</p><input type="hidden" name="token" value="{{csrf}}"><button>সময় বাতিল</button></form>{% endfor %}{% else %}<p>কোনো পোস্ট সময় ঠিক করা নেই।</p>{% endfor %}
