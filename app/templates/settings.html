@@ -1,0 +1,9 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI ও রিপোর্ট</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui;max-width:760px;margin:auto;padding:16px}input,button{font:inherit;padding:8px;margin:3px 0}input{width:100%;box-sizing:border-box}form.i{display:inline}</style>
+<p><a href="/dashboard">ড্যাশবোর্ড</a></p><p role="status">{{msg}}</p>
+<h2>রিপোর্ট</h2>{% for status,n in counts %}<div>{{status}}: {{n}}</div>{% else %}<p>এখনো কোনো কনটেন্ট নেই।</p>{% endfor %}
+<h2>AI provider</h2>
+{% for p in providers %}<p><b>{{p.name}}</b> {{p.model}} {% if p.default %}(ডিফল্ট){% endif %} {% if not p.active %}(বন্ধ){% endif %}<br>ব্যবহার {{p.calls}} বার, {{p.tokens}} token {{p.error}}</p>
+{% for a,label in [("default","ডিফল্ট করুন"),("toggle","চালু/বন্ধ"),("test","পরীক্ষা"),("delete","মুছুন")] %}<form class="i" method="post" action="/providers/{{p.id}}/{{a}}"><input type="hidden" name="token" value="{{csrf}}"><button>{{label}}</button></form>{% endfor %}{% endfor %}
+<h3>নতুন provider</h3><form method="post" action="/providers"><input type="hidden" name="token" value="{{csrf}}">
+<input name="name" placeholder="নাম" required><input name="url" placeholder="https://api.openai.com/v1" required><input name="model" placeholder="Model নাম" required><input name="key" type="password" placeholder="API key" required autocomplete="off"><button>যোগ করুন</button></form>
